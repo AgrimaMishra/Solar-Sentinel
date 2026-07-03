@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# Environment Variables
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Pytest
+.pytest_cache/
+
+
+# VS Code
+.vscode/
+
+
+# Frontend
+
+frontend/node_modules/
+frontend/dist/
+
+
+# Operating System
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+data/raw/
+.agents/
+.codex/
+node_modules/
+agent.md
+
+data/raw/
+data/processed/
+data/labels/
+data/splits/
+data/features/master_features.csv
+!data/features/sample_features.csv
+data/models/*.keras
+data/models/lstm_scaler.pkl
+data/models/random_forest_model.pkl
+data/models/xgboost_model.pkl

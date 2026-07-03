@@ -1,0 +1,18 @@
+api:
+  host: "127.0.0.1"
+  port: 8000
+  cors_origins:
+    - "*"
+
+paths:
+  features: "data/features/sample_features.csv"
+  feature_importance: "data/models/feature_importance.csv"
+  model: "data/models/xgboost_best.pkl"
+  feature_columns: "data/models/feature_columns.json"
+
+model:
+  name: "XGBoost"
+  payload: "SoLEXS + HEL1OS"
+  prediction_window: "5 Minutes"
+  threshold: 0.95
+  roc_auc: 96.95

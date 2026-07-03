@@ -1,0 +1,68 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.16), rgba(255,255,255,0.05));
+    border: 1px solid rgba(0, 212, 255, 0.25);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 0 35px rgba(0, 212, 255, 0.08);
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 30px;
+    color: #00d4ff;
+}
+
+.header p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+.mission {
+    text-align: right;
+}
+
+.mission h3 {
+    margin: 0;
+    color: #ffffff;
+}
+
+.mission p {
+    color: #94a3b8;
+}
+
+@media (max-width: 700px) {
+    .header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .mission {
+        text-align: center;
+    }
+}
+
+.nav-links {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #e6f1ff;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(0, 212, 255, 0.08);
+}
+
+.nav-links a:hover {
+    background: rgba(0, 212, 255, 0.22);
+    color: #00d4ff;
+}

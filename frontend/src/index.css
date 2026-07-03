@@ -1,0 +1,20 @@
+/* Global Reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100vh;
+}
+
+body {
+    background: #081120;
+    color: white;
+    font-family: "Segoe UI", sans-serif;
+}
