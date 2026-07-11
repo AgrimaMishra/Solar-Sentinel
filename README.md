@@ -93,91 +93,46 @@ Solar-Sentinel/
 
 Only lightweight runtime/demo data and model metadata are intended to be committed. Large generated datasets remain local.
 
-## Setup
+## Setup And Run
 
-Create or activate the Python environment from the project root:
+Install backend dependencies:
 
-```powershell
-cd C:\Projects\AIML_Projects\Solar-Sentinel
+```bash
+python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
 Install frontend dependencies:
 
-```powershell
+```bash
 cd frontend
 npm install
 ```
 
-## Running The Backend
+Start the backend from the project root:
 
-Run the backend from the project root:
-
-```powershell
-cd C:\Projects\AIML_Projects\Solar-Sentinel
+```bash
 uvicorn backend.app:app --reload
 ```
 
-If `uvicorn` is not recognized, use:
+Start the frontend:
 
-```powershell
-venv\Scripts\python.exe -m uvicorn backend.app:app --reload
+```bash
+cd frontend
+npm run dev
 ```
 
-If port `8000` is blocked or gives `WinError 10013`, run on another port:
-
-```powershell
-uvicorn backend.app:app --reload --port 8001
-```
-
-You can also use the safer launcher, which automatically falls back to a free port if the configured port is unavailable:
-
-```powershell
-venv\Scripts\python.exe scripts\run_backend.py --reload
-```
-
-The backend now resolves model and data files from the project root internally, so it is less sensitive to the terminal location. Running from the project root is still recommended.
-
-If your VS Code terminal is currently inside a subfolder such as `frontend/`, use `--app-dir` instead of editing source paths:
-
-```powershell
-cd C:\Projects\AIML_Projects\Solar-Sentinel\frontend
-..\venv\Scripts\python.exe -m uvicorn --app-dir .. backend.app:app --reload
-```
-
-## Running The Frontend
-
-The frontend defaults to:
-
-```text
-http://127.0.0.1:8000
-```
-
-If the backend uses another port, create `frontend/.env.local`:
+The frontend expects the backend at `http://127.0.0.1:8000` by default. To use a different backend URL, create `frontend/.env.local`:
 
 ```text
 VITE_API_BASE_URL=http://127.0.0.1:8001
 ```
 
-Then start the frontend:
+Optional checks:
 
-```powershell
-cd frontend
-npm run dev
-```
-
-## Smoke Tests
-
-Run backend smoke tests from the project root:
-
-```powershell
-venv\Scripts\python.exe -m unittest discover -s tests
-```
-
-Run frontend checks:
-
-```powershell
+```bash
+python -m unittest discover -s tests
 cd frontend
 npm run lint
 npm run build
